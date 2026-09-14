@@ -1,160 +1,105 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import Reveal from "@/components/Reveal";
 import ScrollRevealText from "@/components/ScrollRevealText";
-import { Mail, MapPin, Instagram, Linkedin, Dribbble } from "lucide-react";
+import { disciplines, site, toolkit } from "@/data/site";
+import { projects } from "@/data/projects";
 
 const About = () => {
   const location = useLocation();
 
   useEffect(() => {
     if (location.hash === "#contact") {
-      const element = document.getElementById("contact");
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
+      const el = document.getElementById("contact");
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 120);
+        return;
       }
-    } else {
-      window.scrollTo(0, 0);
     }
+    window.scrollTo(0, 0);
   }, [location]);
 
-  const clients = [
-    "Vogue Brasil",
-    "D-Edge Club",
-    "Galeria Vermelho",
-    "ADG Brasil",
-    "Flow Magazine",
-    "Aurora AI",
-    "Nike",
-    "Spotify",
-    "Adobe"
-  ];
-
-  const services = [
-    "Brand Identity",
-    "Visual Systems",
-    "Art Direction",
-    "Typography",
-    "Digital Design",
-    "Motion Graphics",
-    "Print Design",
-    "Packaging"
-  ];
-
-  const recognition = [
-    { award: "ADG Brasil Award", year: "2024" },
-    { award: "Type Directors Club", year: "2023" },
-    { award: "Cannes Lions Bronze", year: "2022" },
-  ];
-
-  const socialLinks = [
-    { name: "Instagram", icon: Instagram, url: "https://instagram.com" },
-    { name: "LinkedIn", icon: Linkedin, url: "https://linkedin.com" },
-    { name: "Dribbble", icon: Dribbble, url: "https://dribbble.com" },
-  ];
+  const disciplineCounts = disciplines.map((d) => d.title);
 
   return (
-    <>
-      <main className="min-h-screen bg-background page-transition">
-        <Navbar />
-        
-        {/* Hero Bio Section - Takes ~70% of the viewport */}
-        <section className="min-h-[60vh] max-h-[70vh] flex flex-col justify-center px-6 pt-24 pb-8">
-          <div className="max-w-[95%]">
-            <ScrollRevealText 
-              text="Jordan Studio is an independent creative practice focused on graphic design, art direction, and visual identity systems that communicate with clarity and purpose."
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-display"
-            />
-          </div>
-        </section>
+    <div className="grain min-h-screen bg-background page-transition">
+      <SiteHeader />
 
-        {/* Bottom Info Section - Horizontal Layout */}
-        <section className="px-6 pb-32" id="contact">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 fade-in-up">
-            {/* Selected Clients */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Selected Clients
-              </h3>
-              <ul className="space-y-1">
-                {clients.map((client) => (
-                  <li key={client} className="text-sm">
-                    {client}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <section className="px-5 pt-28 md:px-8 md:pt-36">
+        <p className="eyebrow">About</p>
+        <h1 className="display-lg mt-5">{site.name}</h1>
+        <div className="mt-10 max-w-5xl">
+          <ScrollRevealText
+            text={`I am a ${site.role.toLowerCase()} working across graphic design, brand identity, editorial layout, photo manipulation, motion graphics and video editing — one practice, built so an idea can be carried from a still frame to a moving one without losing its shape.`}
+            className="font-serif text-2xl leading-[1.25] md:text-4xl lg:text-5xl"
+          />
+        </div>
+      </section>
 
-            {/* Services */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Services
-              </h3>
-              <ul className="space-y-1">
-                {services.map((service) => (
-                  <li key={service} className="text-sm">
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <section className="grid gap-10 px-5 pt-20 md:grid-cols-12 md:px-8">
+        <div className="border-t border-border pt-5 md:col-span-6">
+          <p className="eyebrow">How I work</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Every project starts with the same question: what is the one thing this piece has to do?
+            From there the craft is decided — a grid for a magazine, a light source for a retouch, a
+            timing curve for a logo reveal. The tools change, the standard does not.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            The portfolio currently holds {projects.length} projects: poster and key art, campaign
+            creatives, identity systems with full construction documentation, print menus and
+            newspaper layouts, jewellery and interior retouching, colourisation studies, logo
+            animations, short-form edits, colour grades and long-form conversation editing.
+          </p>
+        </div>
 
-            {/* Recognition */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Recognition
-              </h3>
-              <ul className="space-y-1">
-                {recognition.map((item) => (
-                  <li key={item.award} className="text-sm flex justify-between gap-4">
-                    <span>{item.award}</span>
-                    <span className="text-muted-foreground">{item.year}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="border-t border-border pt-5 md:col-span-5 md:col-start-8">
+          <p className="eyebrow">Disciplines</p>
+          <ul className="mt-4 space-y-2">
+            {disciplineCounts.map((title) => (
+              <li key={title} className="text-sm">
+                {title}
+              </li>
+            ))}
+          </ul>
 
-            {/* Contact */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Say Hi!
-              </h3>
-              <div className="space-y-2">
-                <a
-                  href="mailto:hello@jordanstudio.com"
-                  className="text-sm hover:opacity-70 transition-opacity flex items-center gap-2"
-                >
-                  <Mail size={14} />
-                  hello@jordanstudio.com
-                </a>
-                <p className="text-sm flex items-center gap-2 text-muted-foreground">
-                  <MapPin size={14} />
-                  São Paulo, Brazil
-                </p>
-                <div className="flex gap-2 pt-3">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.name}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 border border-border rounded-full hover:bg-foreground hover:text-background transition-all duration-300"
-                      aria-label={social.name}
-                    >
-                      <social.icon size={14} />
-                    </a>
-                  ))}
+          <p className="eyebrow mt-10">Based in</p>
+          <p className="mt-3 text-sm">{site.location}</p>
+        </div>
+      </section>
+
+      <section className="px-5 pt-20 md:px-8">
+        <Reveal>
+          <div className="border-t border-border pt-5">
+            <p className="eyebrow">Software</p>
+            <div className="mt-6 grid gap-10 md:grid-cols-2">
+              {toolkit.map((group) => (
+                <div key={group.group}>
+                  <h2 className="font-display text-lg uppercase tracking-[-0.01em]">
+                    {group.group}
+                  </h2>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {group.tools.map((tool) => (
+                      <li
+                        key={tool}
+                        className="border border-border px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground"
+                      >
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
-        </section>
-      </main>
-      <FloatingNav />
-    </>
+        </Reveal>
+      </section>
+
+      <div className="pt-24 md:pt-32">
+        <SiteFooter />
+      </div>
+    </div>
   );
 };
 

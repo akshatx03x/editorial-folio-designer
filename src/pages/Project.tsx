@@ -1,13 +1,14 @@
 import { useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { getProjectById, projects } from "@/data/projects";
-import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import Reveal from "@/components/Reveal";
+import MediaFrame from "@/components/MediaFrame";
+import { getProjectById, projects } from "@/data/projects";
 
 const Project = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const project = getProjectById(id || "");
 
   useEffect(() => {
@@ -16,151 +17,144 @@ const Project = () => {
 
   if (!project) {
     return (
-      <>
-        <main className="min-h-screen bg-background">
-          <Navbar />
-          <div className="pt-40 pb-24 px-6 text-center">
-            <h1 className="text-headline mb-4">Project not found</h1>
-            <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Back to Home
-            </Link>
-          </div>
-        </main>
-        <FloatingNav />
-      </>
+      <div className="grain min-h-screen bg-background">
+        <SiteHeader />
+        <div className="px-5 pt-40 md:px-8">
+          <h1 className="display-lg">Project not found</h1>
+          <Link to="/work" className="link-underline mt-6 inline-block text-sm text-muted-foreground">
+            Back to work
+          </Link>
+        </div>
+      </div>
     );
   }
 
-  // Find next and previous projects
-  const currentIndex = projects.findIndex((p) => p.id === project.id);
-  const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
-  const nextProject =
-    currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
+  const index = projects.findIndex((p) => p.id === project.id);
+  const prev = index > 0 ? projects[index - 1] : projects[projects.length - 1];
+  const next = index < projects.length - 1 ? projects[index + 1] : projects[0];
 
   return (
-    <>
-      <main className="min-h-screen bg-background page-transition">
-        <Navbar />
+    <div className="grain min-h-screen bg-background page-transition">
+      <SiteHeader />
 
-        {/* Hero Image */}
-        <section className="pt-20 px-4 md:px-6">
-          <div className="w-full h-[40vh] md:h-[80vh] overflow-hidden rounded-2xl md:rounded-3xl fade-in-up">
-            <img
-              src={project.images[0]}
-              alt={project.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </section>
+      <article>
+        {/* Title block */}
+        <header className="px-5 pt-28 md:px-8 md:pt-36">
+          <Link
+            to="/work"
+            className="group inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" />
+            Work
+          </Link>
 
-        {/* Project Info */}
-        <section className="py-8 px-6">
-          <div className="max-w-4xl">
-            <div className="mb-6 fade-in-up fade-in-up-delay-1">
-              <h1 className="text-display mb-3">{project.title}</h1>
-              <p className="text-sm text-muted-foreground">
-                {project.tags.map((tag) => `#${tag}`).join(" ")}
-              </p>
+          <p className="eyebrow mt-8">{project.discipline}</p>
+          <h1 className="display-lg mt-4 max-w-5xl">{project.title}</h1>
+          <p className="mt-6 max-w-2xl font-serif text-xl leading-[1.3] md:text-2xl">
+            {project.summary}
+          </p>
+        </header>
+
+        {/* Cover */}
+        <div className="mt-10 px-5 md:px-8">
+          <MediaFrame item={project.cover} alt={project.title} eager />
+        </div>
+
+        {/* Meta + write-up */}
+        <section className="grid gap-10 px-5 pt-14 md:grid-cols-12 md:px-8">
+          <dl className="grid grid-cols-2 gap-6 border-t border-border pt-5 md:col-span-4 md:grid-cols-1">
+            <div>
+              <dt className="eyebrow">Year</dt>
+              <dd className="mt-1.5 text-sm">{project.year}</dd>
             </div>
-
-            <div className="grid grid-cols-3 gap-6 mb-8 fade-in-up fade-in-up-delay-2">
+            {project.client && (
               <div>
-                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                  Year
-                </p>
-                <p className="text-sm">{project.year}</p>
+                <dt className="eyebrow">Client</dt>
+                <dd className="mt-1.5 text-sm">{project.client}</dd>
               </div>
-              {project.client && (
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                    Client
-                  </p>
-                  <p className="text-sm">{project.client}</p>
-                </div>
-              )}
-              <div>
-                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                  Category
-                </p>
-                <p className="text-sm capitalize">
-                  {project.tags[0]}
-                </p>
-              </div>
+            )}
+            <div>
+              <dt className="eyebrow">Tools</dt>
+              <dd className="mt-1.5 text-sm">{project.tools.join(", ")}</dd>
             </div>
+            <div className="col-span-2 md:col-span-1">
+              <dt className="eyebrow">Tags</dt>
+              <dd className="mt-2 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-border px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
 
-            <div className="max-w-2xl fade-in-up fade-in-up-delay-3">
-              <p className="text-lg leading-relaxed text-foreground/90">
-                {project.description}
-              </p>
-            </div>
+          <div className="border-t border-border pt-5 md:col-span-7 md:col-start-6">
+            <p className="text-base leading-relaxed text-foreground/90 md:text-lg">
+              {project.description}
+            </p>
+            {project.rationale && (
+              <>
+                <p className="eyebrow mt-10">Approach</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {project.rationale}
+                </p>
+              </>
+            )}
           </div>
         </section>
 
         {/* Gallery */}
-        <section className="py-6 px-6">
-          <div className="space-y-4">
-            {project.images.slice(1).map((image, index) => (
-              <div
-                key={index}
-                className="w-full overflow-hidden rounded-3xl fade-in-up"
-                style={{ animationDelay: `${(index + 4) * 100}ms` }}
+        <section className="px-5 pt-20 md:px-8">
+          <div className="grid gap-10 md:grid-cols-2">
+            {project.media.map((item, i) => (
+              <Reveal
+                key={`${item.src}-${i}`}
+                delay={(i % 2) * 80}
+                className={item.ratio === "landscape" ? "md:col-span-2" : ""}
               >
-                <img
-                  src={image}
-                  alt={`${project.title} - ${index + 2}`}
-                  className="w-full h-auto object-cover"
-                  loading="lazy"
-                />
-              </div>
+                <MediaFrame item={item} alt={item.caption ?? project.title} fixedRatio={false} />
+                {item.caption && (
+                  <p className="pt-3 text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                    {item.caption}
+                  </p>
+                )}
+              </Reveal>
             ))}
           </div>
         </section>
 
-        {/* Navigation */}
-        <section className="py-12 px-6 border-t border-border">
-          <div className="flex items-center justify-between">
-            {prevProject ? (
-              <button
-                onClick={() => navigate(`/project/${prevProject.id}`)}
-                className="group flex items-center gap-3 text-left hover:opacity-70 transition-opacity duration-300"
-              >
-                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-2 transition-transform duration-300" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground">
-                    Previous
-                  </p>
-                  <p className="text-sm">
-                    {prevProject.title}
-                  </p>
-                </div>
-              </button>
-            ) : (
-              <div />
-            )}
+        {/* Prev / next */}
+        <nav className="mt-24 grid grid-cols-2 border-t border-border">
+          <Link
+            to={`/project/${prev.id}`}
+            className="group border-r border-border px-5 py-10 md:px-8"
+          >
+            <p className="eyebrow flex items-center gap-2">
+              <ArrowLeft size={12} className="transition-transform duration-300 group-hover:-translate-x-1" />
+              Previous
+            </p>
+            <p className="font-display mt-3 text-base uppercase leading-tight group-hover:text-accent md:text-2xl">
+              {prev.title}
+            </p>
+          </Link>
+          <Link to={`/project/${next.id}`} className="group px-5 py-10 text-right md:px-8">
+            <p className="eyebrow flex items-center justify-end gap-2">
+              Next
+              <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </p>
+            <p className="font-display mt-3 text-base uppercase leading-tight group-hover:text-accent md:text-2xl">
+              {next.title}
+            </p>
+          </Link>
+        </nav>
+      </article>
 
-            {nextProject ? (
-              <button
-                onClick={() => navigate(`/project/${nextProject.id}`)}
-                className="group flex items-center gap-3 text-right hover:opacity-70 transition-opacity duration-300"
-              >
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground">
-                    Next
-                  </p>
-                  <p className="text-sm">
-                    {nextProject.title}
-                  </p>
-                </div>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform duration-300" />
-              </button>
-            ) : (
-              <div />
-            )}
-          </div>
-        </section>
-      </main>
-      <FloatingNav />
-    </>
+      <SiteFooter />
+    </div>
   );
 };
 
