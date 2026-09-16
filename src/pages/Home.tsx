@@ -28,11 +28,31 @@ const Home = () => {
         <p className="eyebrow">
           {site.role} — {site.location}
         </p>
-        <h1 className="display-xl mt-6">
-          Ishaan
-          <br />
-          <span className="text-accent">Sharma</span>
-        </h1>
+
+        <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end">
+          <h1 className="display-xl md:col-span-8">
+            Ishaan
+            <br />
+            <span className="text-accent">Sharma</span>
+          </h1>
+
+          {shortForm && (
+            <Link
+              to={`/project/${shortForm.id}`}
+              className="group block hover-media md:col-span-4 md:justify-self-end md:w-[68%]"
+            >
+              <MediaFrame item={shortForm.cover} alt={shortForm.title} eager />
+              <div className="flex items-baseline justify-between gap-3 pt-3">
+                <p className="text-xs uppercase tracking-[0.2em] group-hover:text-accent">
+                  {shortForm.title}
+                </p>
+                <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  {shortForm.year}
+                </p>
+              </div>
+            </Link>
+          )}
+        </div>
 
         <div className="mt-10 grid gap-8 border-t border-border pt-6 md:grid-cols-12">
           <p className="font-serif text-2xl leading-[1.25] md:col-span-7 md:text-4xl">
@@ -56,18 +76,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Hero media */}
-      <section className="mt-12 px-5 md:mt-16 md:px-8">
-        <Link to={`/project/${hero.id}`} className="group block hover-media">
-          <MediaFrame item={hero.cover} alt={hero.title} eager className="md:aspect-[21/9]" />
-          <div className="flex flex-wrap items-baseline justify-between gap-3 pt-4">
-            <h2 className="display-md group-hover:text-accent">{hero.title}</h2>
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              {hero.discipline} — {hero.year}
-            </p>
-          </div>
-        </Link>
-      </section>
 
       {/* Selected work */}
       <section className="px-5 pt-24 md:px-8 md:pt-32">
