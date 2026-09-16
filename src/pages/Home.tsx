@@ -14,9 +14,10 @@ const Home = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const hero = featuredProjects[0] ?? projects[0];
-  const grid = featuredProjects.slice(1, 7);
+  const shortForm = projects.find((p) => p.id === "short-form-edits");
+  const grid = projects.filter((p) => p.id !== "zara-fragrance-film").slice(0, 12);
   const marqueeItems = [...disciplines, ...disciplines];
+
 
   return (
     <div className="grain min-h-screen bg-background page-transition">
