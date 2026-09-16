@@ -15,6 +15,8 @@ const Home = () => {
   }, []);
 
   const shortForm = projects.find((p) => p.id === "short-form-edits");
+  const heroMedia: MediaItem | undefined =
+    shortForm?.media.find((m) => m.ratio === "landscape") ?? shortForm?.cover;
   const grid = projects
     .filter((p) => p.id !== "zara-fragrance-film" && p.id !== "short-form-edits")
     .slice(0, 12);
@@ -39,12 +41,12 @@ const Home = () => {
             <span className="text-accent">Sharma</span>
           </h1>
 
-          {shortForm && (
+          {shortForm && heroMedia && (
             <Link
               to={`/project/${shortForm.id}`}
-              className="group block hover-media md:col-span-4 md:justify-self-end md:w-[68%]"
+              className="group block hover-media md:col-span-4 md:justify-self-end md:w-[80%]"
             >
-              <MediaFrame item={shortForm.cover} alt={shortForm.title} eager />
+              <MediaFrame item={heroMedia} alt={shortForm.title} eager />
               <div className="flex items-baseline justify-between gap-3 pt-3">
                 <p className="text-xs uppercase tracking-[0.2em] group-hover:text-accent">
                   {shortForm.title}
