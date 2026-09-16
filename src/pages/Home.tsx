@@ -15,7 +15,10 @@ const Home = () => {
   }, []);
 
   const shortForm = projects.find((p) => p.id === "short-form-edits");
-  const grid = projects.filter((p) => p.id !== "zara-fragrance-film").slice(0, 12);
+  const grid = projects
+    .filter((p) => p.id !== "zara-fragrance-film" && p.id !== "short-form-edits")
+    .slice(0, 12);
+
   const marqueeItems = [...disciplines, ...disciplines];
 
 
