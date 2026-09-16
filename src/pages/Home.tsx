@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import WorkCard from "@/components/WorkCard";
 import MediaFrame from "@/components/MediaFrame";
-import { projects } from "@/data/projects";
+import { projects, type MediaItem } from "@/data/projects";
 import { disciplines, site, toolkit } from "@/data/site";
 
 const Home = () => {
